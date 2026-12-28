@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<link rel="icon" href="data:," />
+<title>INDEX（公開）</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=M+PLUS+Rounded+1c:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:light;
+  --bg:#c9ecf7; --bg2:#a8ddf2;
+  --tile:#ffffff; --panel2:#eef8fc;
+  --ink:#12303c; --line:#a9d4e6;
+  --header:#0d6e93; --accent:#0d7ca8; --accent-dark:#0a6489;
+  --palia-bg:#e1f3fb; --palia-line:#8fc6df;
+  --shadow:0 8px 24px rgba(13,110,147,.16);
+  --bottom-inset:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+}
+*{box-sizing:border-box}
+body{
+  margin:0; background:linear-gradient(180deg,var(--bg2),var(--bg) 340px);
+  color:var(--ink); font-family:"BIZ UDPGothic",sans-serif;
+  padding-bottom:var(--bottom-inset); -webkit-text-size-adjust:100%;
+}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 14px}
+
+.hero{background:var(--header);color:#f2fbff;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-70px;top:-90px;width:280px;height:280px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.22),transparent 68%)}
+.hero .wrap{padding-top:16px;padding-bottom:14px;position:relative;z-index:1}
+.hero h1{font-family:"M PLUS Rounded 1c","BIZ UDPGothic",sans-serif;font-size:32px;margin:0;font-weight:700;letter-spacing:.04em}
+
+main.wrap{padding-top:14px;padding-bottom:20px}
+.layout{display:grid;grid-template-columns:196px minmax(0,1fr);gap:14px;align-items:start}
+.panel{background:var(--tile);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
+
+/* 左側：タイトルだけの枠 */
+.side{position:sticky;top:14px;padding:8px}
+.side-list{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.side-item{
+  display:block;width:100%;text-align:left;
+  border:1px solid var(--palia-line);background:var(--palia-bg);color:var(--accent-dark);
+  border-radius:8px;padding:6px 8px;font-size:13.5px;line-height:1.45;
+  min-height:36px;
+}
+.side-item:hover{background:#cdeaf7}
+
+ul.list{list-style:none;margin:0;padding:0;display:grid;gap:10px;min-width:0}
+li.card{
+  padding:12px 14px;
+  scroll-margin-top:14px;transition:border-color .2s,box-shadow .2s;
+}
+li.card.flash{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent),var(--shadow)}
+.row{display:flex;gap:12px;align-items:center}
+.row img{width:44px;height:44px;border-radius:11px;flex:none;object-fit:cover;background:var(--panel2)}
+.meta{flex:1;min-width:0;font-size:14px;line-height:1.65}
+.title-line{display:flex;align-items:center;flex-wrap:wrap;gap:8px;font-size:17px;font-weight:700;line-height:1.4}
+.title-line a{color:var(--accent-dark);text-decoration:underline;text-underline-offset:3px;padding:4px 0}
+.title-line a:hover{color:var(--accent)}
+.tag{
+  flex:none;font-size:12px;font-weight:700;line-height:1.5;
+  background:var(--palia-bg);color:var(--accent-dark);
+  border:1px solid var(--palia-line);border-radius:999px;padding:0 9px;
+}
+@media (max-width:760px){
+  .layout{grid-template-columns:minmax(0,1fr)}
+  .side{display:none}
+}
+@media (max-width:520px){
+  .meta{font-size:13.5px}
+}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <h1>INDEX（公開）</h1>
+  </div>
+</header>
+
+<main class="wrap layout">
+  <aside class="side panel" aria-label="タイトル一覧">
+    <ul class="side-list" id="sideList"></ul>
+  </aside>
+
+  <ul class="list" id="list"></ul>
+</main>
+
+<script>
+const PAGES = [
+  {title:"アイテム検索",    slug:"palia-items",               icon:"data:image/webp;base64,UklGRkAKAABXRUJQVlA4WAoAAAAQAAAAXwAAXwAAQUxQSMEDAAABoETbtmm72vucG9s2L2MnNdu27ZKT76Jt26z6/2ps29a9Z6+1WrtK3lynvVeNCIeSrdTNwSRTEvKaCVDwC0zZKfYREqan8fxIxPc9+8j78fzc/XiqT5iz9YreRoWqNevUb9CwQb1a1SoWfRovZ6qh8X2TE79el6Fzt7z86W9/7zxw/MzFK9euXb187sTBnf/8+ukrOxaP6Nag4PZ8tMLP6aNTn/5+51WSEglf3/XTczNjkdytQrXGlB/66p6HkifkApcVIuICISKXlSAoeObMvjeGl8/eLnCxi3dLVlzgiLmEK849tWRl7xILG9ZW/y23j1hgwpTb9XstCxqeeU/STuDi0vKJ9UC6ejeIREGI7jbCqDzTISOsAUsQNR6GmNNBhBIooqK1kjgGa6vtEx21HKoBMvTNgIB1DhmE8h22/NestPqpojUYdVs9dQecmRYuDoO0YBhxJUQ4UdpDMBKihSRBfsPUPqXlN87XNSi/MYh04OEwv1Huc1bi83Iov9Faz2+0g5kFamZJWNxxWiuKo2h+n3XgdCtUXIv8I4EGgfxfzqIO7HJVFAxJrnTLbUGjyTEh/HKsEWyx1qy8RvDdTNfWGlTe6JsVomHIIhtAfsOaamfIiYI4ulgTlTe2eaj13aVhfiMaqMX9GCzusF7cQdHgjlbcudPQeCCzWVr/C2ah4o5nN2rFte3WMyC/SqICi7REqZMkSsIpGKxGssyEwk4nUZNOqLyx8QMtv5FpBvMb87VYhPMbT7EST+H8Bofdb8RJLe4kQk8cRZuHWnljph3IzFY8KDp5hRytDKtLjGNihS3xBFht0TdTNU5FPB22WK/Kpzp8Xg1X93tRnMYPJ6+jjjS1rmjlFdfrovLGtmp5Yyb0dRuKwwh93aD6Ca24cLo2rG4wOOx1g8h7rLT6AlY3aKNXN2gP+19AYa8bJPTyrvCTKC1Ihp4UaUEwdTu9E3UEBQav3AdafunL8rC6xHAtvzQGVpeoeVJrdbKWBcW1KOv1ZUqNvpIaDMKaetedjtrdbQyLa89LmhSWtLwBi2u24tc6fdUfKluLazsv2peXqgWu5Bk8592ciBxcDm08W1NxzPtHRaTA1Lm8pnb+Qxa0tos3tk98PK6SsRbdl6/Yfdnbf59Jl3SVOffvB6t6VzHG+ErzCqp1HDhv+xvf/bnzyJkrd9Iuv8N879rZIzv/+P6tJxYNilWHzit4nKkVxb7GyrXqN2sbTXXunIq2a9GgVpViX5gf8bUnX0Qe863YwokdIZqV4hWRvJkpZaQYAFZQOCBYBgAAEB8AnQEqYABgAD5JHItEIqGhGjwudCgEhLOAaELh2jZ8bbo88vpinoAfpn1kP7aelngp3DH8X4S+YMHtdHwLvz0LHf98z6BfqV9k9QB+bXle+P1A9ePoef7323e/L8v/zX7I/AX/Jv65/y+wz6Jn6iL4u97SMPxmZqw/w4AvEcUVG6boGuQe6ZBzWSlk87ayk0EpxhrJ3iW8019RCMKi+M5SUcqTIxjyuO2HiGxD44upXd9Xhmgnh/1hxs74g+EmiYqGDUziQRBItzNiO3wyKKtpDR8cDyDv1Y/qlw786VyM2GZikOXoUQgCi3qJUYtWxP7tHDgPR1jfLSzKA/2WGMAA/v6lR47OP1oDrtE+2UV8l+9TC1IQ5bRGV102DPkbdalHEfgeW5mCbL6nguvcFKKEtIjrrESDqLb8LqOwHhVcqhCpzF8087hVNAGQGrnwHoUuhmS0UCuc3KrvVFjsPVW/1a8AfvSnLP6jn+CNPpsztuOdf8C5D34tSal3Yph09zjXcyKC3Nv3Lg0B4tEsB7SPyF+zKwccqyca7y0yhvnGZIm9uO2Si+Uf+J202Aw7e8FyLJ20kmun9F/zjsllm5H/JnxcAelQ7AnkMYpdO7wlWkvZfLIkklQW9u//ycVkcc+H6ZrBb24vVP4lrCjy9kpFiB3HWnaCDvYRDAh6jG5HfZNMEQhiGKTgsuc4FNbaYI0Jo9Pb32jS43Xg3KEEszMRlp2e0DouuY95m3f/tVQxfplYmnP1gzAJUjtOzy9LbCB/4cRl+gt2zfF8GjLGqjeu+FlLMq/ZDF6zhSrnVloAEaeAg4yoqLIMlPUryuFH/W9GfstUn9JH9V374i2BlxnIN4T1nW6NLtdDQ7ZTqaqFWz/kzQziJS0uBxig4LyeaeYSSNPJslwucruTPUFPwYtn7vaCNv8k5ujdlGrVlXVtOz+Y1yZoPXYyoUNrX1x4UiBcDBodYBgtLoq7p0ta215E3MBdKwzMoGTL+G1K7z5cDS6z1BX22pamzjyBjWhCLd9jrTWwIdjC1hqiWT/FIIvq8jlya3bjLNWW0/+IfF1egIgBDV4gfk9GwxCOYtXpYaJQ3aevawKu2NsUB7IW1j6hDBysXEEUUfVasz2TdTnQ0bX6fWCrdgIMnpKGfLAmC4Y8T+sQpga5JcdImHUQFqiqMBvKcwyk2s0Tz9Zf+/wEDeH+U7DgT45fX4lZaiYRYdJgVtQVL4+dDQ2+qmwfkwCWuGlGYsTG9i1xhEvWSaAYbs+D1lWbAbHtH2Oe6H+rvTELCJEqF5WmhZ2omjSXymZLLT000BlrWNbzIJzvVAV+y7rMwRbzljGx8uFwK/iQo2KCrLBJ3lDguUAbdWRPd+ZPiz2OaPQn44dNuhB7YARl9Lok2VsPFQxkefgqy+WFeOrwKSz8eT3hDTJC03QepxW34j/LAvjDbmbsa7RERp43E+pDo3UDFVgbDMfHwLVGm7GCkRPIjTeCsOus/FTLr49fNN+DYbl9yD58VKUjRqEEP4cx3VjUEXQGnQUmQn4mxzKxhtzSYKB3YUp+5xxCoVKYyWxuUngZ6WnFQFgrLZM7u/aDBaim4ymnjDUCimSrv+/S5lyYtpKw7Z4upNoDAUkcD5DZfzP5kxqeA3VB6wRGwuHReJxaQsbgVXYsa9H6yWhSM5AUhWs+uqEGuLgGaORZROX3CUaSUbI2VtfmuFFHWSLt9TW/oHGjkdOElHWnGCrZl/dV05e3GoAdILUBDvSPD9btjShlXAx2wYh+h8eI3bPYszjHB9TXkE8a0AjkgKc+UAuT+9BwcqTYOerufARGkULXb9Q6Q4H8xVBiOhBbeEAHpLmz7a1kNvnvfyhPKZxYKqRG8h0kbg7T83sWqVpMsuloqdMP38kLe9EpOz2X69JhnYAALNkD8iOAxqJSFZk+ul2n30jyMSC7YsfbswYz1jD9B8xRX7sZEp/qrdNqpdz6pi8TxIXZeGTlYe5+YStb/0w9Jb7PSznGJ90VHFK60vgjQy+jue3vzZkHObcRs1/kpRNGYwsMsber7xg1YPB6zcwvR4T2HMORQQ6d8Gm9w+0Q6YPkVHwTiS6VQCbbYLyQfeUCue5myP1B31VHNKqTmibXgiJV8HNFNIH3Nb7LaBywu76ohPsucG831omVz4YJYgAAAA==",          url:"palia-items.html"},
+  {title:"クエスト検索",    slug:"palia-quests",              icon:"data:image/webp;base64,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",         url:"palia-quests.html"},
+  {title:"掲示板バンドル",  slug:"palia-bulletin-board-live", icon:"data:image/webp;base64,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", url:"palia-bulletin-board.html"},
+  {title:"村人一覧",        slug:"palia-villagers",           icon:"data:image/webp;base64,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",      url:"palia-villagers.html"}
+];
+
+const $ = id => document.getElementById(id);
+
+/* カードと左側リスト */
+$("list").innerHTML = PAGES.map(p => `
+  <li class="card panel" id="card-${p.slug}">
+    <div class="row">
+      <img src="${p.icon}" alt="" width="44" height="44" decoding="async">
+      <div class="meta"><div class="title-line">
+        <a href="${p.url}" target="_blank" rel="noopener" aria-label="${p.title}を開く">${p.title}</a>
+        <span class="tag">Palia</span>
+      </div></div>
+    </div>
+  </li>`).join("");
+
+$("sideList").innerHTML = PAGES.map(p =>
+  `<li><button type="button" class="side-item" data-target="card-${p.slug}">${p.title}</button></li>`
+).join("");
+
+$("sideList").addEventListener("click", e => {
+  const btn = e.target.closest("[data-target]");
+  if (!btn) return;
+  const el = $(btn.dataset.target);
+  if (!el) return;
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  el.scrollIntoView({behavior: reduce ? "auto" : "smooth", block: "start"});
+  el.classList.remove("flash");
+  void el.offsetWidth;
+  el.classList.add("flash");
+  setTimeout(() => el.classList.remove("flash"), 1400);
+});
+</script>
+</body>
+</html>
