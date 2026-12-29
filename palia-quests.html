@@ -145,10 +145,16 @@ window.__lazyAsset=function(id){
   var els=document.querySelectorAll('script.lazy-asset-chunk[data-asset="'+id+'"]');
   if(!els.length)return '';
   var mime=els[0].getAttribute('data-mime')||'image/webp';
-  var parts=[];
-  for(var i=0;i<els.length;i++){parts.push(els[i].textContent.replace(/\s+/g,''));}
+  var blobParts=[];
+  for(var i=0;i<els.length;i++){
+    var b64=els[i].textContent.replace(/\s+/g,'');
+    var bin=atob(b64);
+    var bytes=new Uint8Array(bin.length);
+    for(var j=0;j<bin.length;j++){bytes[j]=bin.charCodeAt(j);}
+    blobParts.push(bytes);
+  }
   for(var i=0;i<els.length;i++){els[i].remove();}
-  var url='data:'+mime+';base64,'+parts.join('');
+  var url=URL.createObjectURL(new Blob(blobParts,{type:mime}));
   c[id]=url;
   return url;
 };
